@@ -1,0 +1,4 @@
+interface:
+  display_name: "switch to CangJie"
+  short_description: "搜索仓颉与鸿蒙官方文档，分阶段将 ArkTS 迁移到仓颉并验证互操作"
+  default_prompt: "请使用 $switch-to-cangjie 检索官方文档和本机 SDK，选择合适的 ArkTS 模块迁移到仓颉并对照验证。"
