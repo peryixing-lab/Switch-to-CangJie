@@ -20,36 +20,33 @@
 </p>
 
 <p align="center">
-  <a href="#安装">安装</a> ·
+  <a href="#安装到编程-agent">安装</a> ·
+  <a href="#更新技能"><strong>更新已有安装</strong></a> ·
   <a href="#验证安装">验证</a> ·
   <a href="#使用示例">使用示例</a> ·
   <a href="#命令行工具">命令行工具</a> ·
-  <a href="#更新与测试">更新与测试</a>
+  <a href="#开发与校验">校验</a>
 </p>
 
 **Switch to CangJie** 是面向 HarmonyOS 和 OpenHarmony 的编程 Agent 技能。它帮助你从现有 ArkTS 工程中选出值得迁移的业务，接入仓颉实现，再用同一批输入对照新旧行为。已有混合工程也可以从上次完成的模块继续。
 
 例如，导入 5 万条乱序记录时，可以让仓颉批量校验引用和去重，由 ArkTS 管理文件句柄、进度和取消。验收时同时检查损坏输入是否被拒绝、取消后是否仍写库，以及从读取到预览的峰值内存。这样能看出跨语言拷贝是否抵消了计算收益。
 
-## 安装
+## 安装到编程 Agent
 
-**一键安装到 Codex** · 准备好 Node.js 和 Git，选择一个安装范围即可。[Skills CLI](https://github.com/vercel-labs/skills) 会直接从 GitHub 获取技能，`-y` 表示自动确认安装。
-
-**所有工程共用**
+使用 Node.js 22.20+ 和 Git。通过 [Skills CLI](https://github.com/vercel-labs/skills) 选择一种安装范围，按提示选择编程 Agent 客户端。所有鸿蒙工程共用时，执行全局安装。
 
 ```bash
-npx skills add peryixing-lab/Switch-to-CangJie -g -a codex -y
+npx skills add peryixing-lab/Switch-to-CangJie -g
 ```
 
-**仅当前工程** · 在应用工程根目录执行。
+只在一个项目使用时，在鸿蒙工程根目录执行项目安装。
 
 ```bash
-npx skills add peryixing-lab/Switch-to-CangJie -p -a codex -y
+npx skills add peryixing-lab/Switch-to-CangJie -p
 ```
 
-如需从本地安装，把 `peryixing-lab/Switch-to-CangJie` 换成包含 [SKILL.md](SKILL.md) 的技能目录路径。
-
-**手动安装**　按 [Codex 技能目录说明](https://developers.openai.com/codex/skills/) 将整个文件夹放到 `~/.agents/skills/switch-to-cangjie/` 或工程内的 `.agents/skills/switch-to-cangjie/`。确保 `SKILL.md` 直接位于该目录下，保留 `agents/`、`scripts/` 和 `references/`。
+可在命令末尾加 `-a codex`、`-a cursor`、`-a claude-code` 等指定客户端（加 `-y` 跳过交互确认，或用 `-a '*'` 安装到所有已支持的 Agent）。如需从本地安装，把 `peryixing-lab/Switch-to-CangJie` 换成包含 [SKILL.md](SKILL.md) 的技能目录路径。更多方式见 [DevEco Code](docs/installation.md#deveco-code) · [DeepSeek Harness](docs/installation.md#deepseek-harness) · [WorkBuddy](docs/installation.md#腾讯-workbuddy) · [客户端目录与手动安装](docs/installation.md)。
 
 | 用途 | 所需环境 |
 | --- | --- |
@@ -57,11 +54,37 @@ npx skills add peryixing-lab/Switch-to-CangJie -p -a codex -y
 | 检索文档和运行检索测试 | Node.js 22.20+，无需另装 MCP 服务或其他技能 |
 | 编译仓颉、接入鸿蒙应用 | 与工程版本和目标架构匹配的仓颉工具链、鸿蒙 SDK 和构建工具，见[接入与排错](references/interop.md) |
 
+## 更新技能
+
+按最初的安装方式更新。若改过技能包内的文件，先备份改动。使用 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 时，以下命令只更新 `switch-to-cangjie`。全局和项目均有副本时，先确认 Agent 正在读取哪个目录。
+
+**全局安装**（安装时用了 `-g`）
+
+```bash
+npx skills update switch-to-cangjie -g
+```
+
+**项目安装**（在含 `skills-lock.json` 的工程根目录执行）
+
+```bash
+npx skills update switch-to-cangjie -p
+```
+
+如需先检查更新，将对应命令的 `update` 换成 `check`。从本地路径安装时，请先更新源目录再重新执行原安装命令。项目通过 Git 共享技能时，请同步更新后的 `skills-lock.json`，以及已经纳入版本管理的技能文件。
+
+| 其他安装方式 | 更新操作 |
+| --- | --- |
+| Git 克隆 | 进入技能仓库目录，用 `git status --short` 检查本地改动。确认在跟踪 `origin/main` 的 `main` 分支且工作区干净后，运行 `git pull --ff-only`。 |
+| ZIP 或手动复制 | 下载[最新 ZIP](https://github.com/peryixing-lab/Switch-to-CangJie/archive/refs/heads/main.zip)，把旧目录移到技能搜索路径之外，再将完整新版放回原位置。保留同级的 `SKILL.md`、`agents/`、`references/` 和 `scripts/`。 |
+| WorkBuddy 等图形客户端 | 在原客户端重新导入新版完整技能包，确认启用的是新副本。 |
+
+更新后开启新会话。若 DevEco Code 仍显示旧版，重启客户端。若 CLI 找不到技能，先核对安装范围和原安装方式。只在需要移除时使用 `npx skills remove switch-to-cangjie`，全局卸载加 `-g`。
+
 ## 验证安装
 
-在新会话中发送这条只读请求，无需打开鸿蒙工程。
+全局安装运行 `npx skills list -g`，项目安装运行 `npx skills list`，确认列表中有 `switch-to-cangjie`。也可以在新会话中发送这条只读请求，无需打开鸿蒙工程。
 
-> 请使用 `$switch-to-cangjie`，显示加载的 SKILL.md 路径。离线查询 `JSModule.registerModule`，区分本机 SDK 声明和随包文档。不要修改文件。
+> 请使用 switch-to-cangjie，显示加载的 SKILL.md 路径。离线查询 `JSModule.registerModule`，区分本机 SDK 声明和随包文档。不要修改文件。
 
 即使没有安装仓颉 SDK，也应找到 [互操作指南](references/interop.md) 中的相关段落。若本机有匹配的 SDK，还应看到声明文件、行号和可用的版本标注。出现重复技能时，检查全局和项目目录各自加载了哪一份。
 
@@ -106,22 +129,22 @@ node scripts/official-docs.mjs error - --offline < build.log
 
 用搜索结果的 `parent` 替换示例文档标识。核对原文时注意适用版本和调用方向。参数、返回字段和失败处理见[文档搜索指南](references/official-docs/GUIDE.md)。
 
-## 更新与测试
+## 开发与校验
 
-更新前先备份本地修改。从 GitHub 全局安装后可用 `npx skills update switch-to-cangjie -g` 更新。项目安装则在应用工程根目录执行 `npx skills update switch-to-cangjie -p`。本地来源请先更新源目录再重新安装。手动安装请下载[最新 ZIP](https://github.com/peryixing-lab/Switch-to-CangJie/archive/refs/heads/main.zip) 并替换完整目录。更新后在新会话核对加载路径。
-
-在技能目录用 Python 3.9+ 和 Node.js 22.20+ 运行与 [GitHub Actions](.github/workflows/validate.yml) 相同的检查，无需安装 SDK 或连接设备。
+在技能目录用 Python 3.9+ 和 Node.js 22.20+ 运行与 [GitHub Actions](.github/workflows/validate.yml) 相同的离线检查，无需安装 SDK 或连接设备。
 
 ```bash
 python3 scripts/validate.py
 node --test references/official-docs/official-docs.test.mjs
 ```
 
-测试覆盖 SDK 声明和重载、文档链接、断网回退与诊断提取。迁移后的应用还需单独验证真实桥接、构建产物和设备行为。
+测试覆盖包元数据、文档链接与锚点、SDK 声明和重载、断网回退与诊断提取。迁移后的应用还需单独验证真实桥接、构建产物和设备行为。
+
+[技能入口](SKILL.md) · [按客户端安装](docs/installation.md) · [文档搜索指南](references/official-docs/GUIDE.md) · [接入与排错](references/interop.md) · [提交记录](https://github.com/peryixing-lab/Switch-to-CangJie/commits/main/)
 
 ## 许可与致谢
 
-本仓库的原创内容采用 [MITNC-1.0](LICENSE) 许可。适用范围、排除条款及再分发条件见[对应版本原文](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。
+本仓库的原创内容采用 [MITNC-1.0](LICENSE) 许可。适用范围、排除条款及再分发条件见[对应版本原文](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。该许可不向 Anthropic 及第 2 条列明的其他主体授予权利，再分发时须保留版权声明、许可声明和第 2 条。
 
 迁移流程来自 LexiGlow 的 ArkTS 与仓颉混合开发实践。相关资料包括[华为仓颉与 ArkTS 互操作指南](https://developer.huawei.com/consumer/cn/doc/cangjie-guides-V5/cangjie_arkts_overview-V5/)、[OpenHarmony 互操作项目](https://gitcode.com/openharmony/arkcompiler_cangjie_ark_interop) 和 [Way Lau 的仓颉教程](https://github.com/waylau/cangjie-programming-language-tutorial)。
 

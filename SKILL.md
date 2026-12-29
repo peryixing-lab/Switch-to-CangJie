@@ -4,7 +4,7 @@ license: LicenseRef-MITNC-1.0
 description: "将 HarmonyOS / OpenHarmony 应用从 ArkTS 迁移到仓颉（Cangjie）。可独立搜索仓颉官方文档、华为开发指南、本地 SDK 声明和互操作编译错误，也用于迁移评估、实际移植、ArkTS 与仓颉混合工程接入、互操作排错及迁移后的行为和性能对照。适合从纯 ArkTS 起步或接续已有 .cj 工程。"
 ---
 
-# switch to CangJie
+# Switch to CangJie
 
 从用户指定的应用和交付目标出发。只要求评估时给出证据和候选清单。要求重写时，完成可调用、可验证的功能闭环。用户指定全仓颉、指定模块或已有桥接方式时，以该范围为准。用用户的语言解释关键取舍。
 
@@ -33,5 +33,6 @@ description: "将 HarmonyOS / OpenHarmony 应用从 ArkTS 迁移到仓颉（Cang
 - 初次接入、工具链冲突、加载失败、需要官方资料时，读 [接入与排错](references/interop.md)。
 - 设计接口、转换类型、迁移查询、导入备份或后台任务时，读 [迁移实例与数据边界](references/porting.md)，含可运行的算法对照。
 - 设计回归、内存实验、构建或交付时，读 [验收与交付](references/verification.md)。
+- 安装到其他编程 Agent 见 [README](README.md#安装到编程-agent)。
 
 最后报告已接通的调用链、保留在 ArkTS 的部分及原因、测试环境和结果、未验证的风险与下一步。只报告实测收益。不要从迁移请求推断签名、安装、清数据、上传、发布或更改应用标识的权限。
