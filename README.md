@@ -46,7 +46,7 @@ npx skills add peryixing-lab/Switch-to-CangJie -g
 npx skills add peryixing-lab/Switch-to-CangJie -p
 ```
 
-可在命令末尾加 `-a codex`、`-a cursor`、`-a claude-code` 等指定客户端（加 `-y` 跳过交互确认，或用 `-a '*'` 安装到所有已支持的 Agent）。如需从本地安装，把 `peryixing-lab/Switch-to-CangJie` 换成包含 [SKILL.md](SKILL.md) 的技能目录路径。更多方式见 [DevEco Code](docs/installation.md#deveco-code) · [DeepSeek Harness](docs/installation.md#deepseek-harness) · [WorkBuddy](docs/installation.md#腾讯-workbuddy) · [客户端目录与手动安装](docs/installation.md)。
+可在命令末尾加 `-a codex`、`-a cursor` 等指定客户端（加 `-y` 跳过交互确认，或用 `-a '*'` 安装到所有已支持的 Agent）。如需从本地安装，把 `peryixing-lab/Switch-to-CangJie` 换成包含 [SKILL.md](SKILL.md) 的技能目录路径。更多方式见 [DevEco Code](docs/installation.md#deveco-code) · [DeepSeek Harness](docs/installation.md#deepseek-harness) · [WorkBuddy](docs/installation.md#腾讯-workbuddy) · [客户端目录与手动安装](docs/installation.md)。
 
 | 用途 | 所需环境 |
 | --- | --- |
