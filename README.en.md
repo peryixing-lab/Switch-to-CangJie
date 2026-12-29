@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.en.webp" alt="Switch to CangJie · ArkTS migration, SDK and docs search, interop and regression testing" width="100%" />
+</p>
+
 <h1 align="center">switch to CangJie</h1>
 
 <p align="center">

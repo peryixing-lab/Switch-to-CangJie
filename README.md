@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.webp" alt="Switch to CangJie · 从 ArkTS 迁移到仓颉，检索 SDK 与官方文档并验证互操作" width="100%" />
+</p>
+
 <h1 align="center">switch to CangJie</h1>
 
 <p align="center">
