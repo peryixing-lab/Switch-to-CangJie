@@ -2,7 +2,7 @@
   <img src="docs/banner.webp" alt="Switch to CangJie · 从 ArkTS 迁移到仓颉，检索 SDK 与官方文档并验证互操作" width="100%" />
 </p>
 
-<h1 align="center">switch to CangJie</h1>
+<h1 align="center">Switch to CangJie</h1>
 
 <p align="center">
   <strong>从 ArkTS 到仓颉，逐个模块迁移，逐项验证行为。</strong>
@@ -27,7 +27,7 @@
   <a href="#更新与测试">更新与测试</a>
 </p>
 
-**switch to CangJie** 是面向 HarmonyOS 和 OpenHarmony 的编程 Agent 技能。它帮助你从现有 ArkTS 工程中选出值得迁移的业务，接入仓颉实现，再用同一批输入对照新旧行为。已有混合工程也可以从上次完成的模块继续。
+**Switch to CangJie** 是面向 HarmonyOS 和 OpenHarmony 的编程 Agent 技能。它帮助你从现有 ArkTS 工程中选出值得迁移的业务，接入仓颉实现，再用同一批输入对照新旧行为。已有混合工程也可以从上次完成的模块继续。
 
 例如，导入 5 万条乱序记录时，可以让仓颉批量校验引用和去重，由 ArkTS 管理文件句柄、进度和取消。验收时同时检查损坏输入是否被拒绝、取消后是否仍写库，以及从读取到预览的峰值内存。这样能看出跨语言拷贝是否抵消了计算收益。
 
